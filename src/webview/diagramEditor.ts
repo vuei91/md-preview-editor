@@ -97,8 +97,8 @@ class DiagramBlockView implements NodeView {
     const edit = document.createElement('button');
     edit.type = 'button';
     edit.className = 'md-diagram-edit';
-    edit.title = '코드 편집';
-    edit.textContent = '</>';
+    edit.title = '코드 편집 (그림을 더블클릭해도 됩니다)';
+    edit.textContent = '</> 코드';
     this.box.appendChild(edit);
 
     this.dom.append(pre, this.box);

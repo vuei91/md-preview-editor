@@ -2,7 +2,7 @@
   "name": "md-preview-editor",
   "displayName": "Markdown Preview Editor & Diff",
   "description": "Markdown 미리보기에서 바로 편집하고, 렌더링된 상태로 diff 비교 · Edit Markdown in the rendered preview and compare rendered diffs",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "publisher": "vuei91",
   "license": "MIT",
   "icon": "images/icon.png",
