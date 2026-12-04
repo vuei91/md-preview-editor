@@ -2,10 +2,13 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <!-- 실제 webview 와 같은 CSP (webviewHtml.ts). 스크립트는 nonce 가 있어야만 실행된다 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https: http: data: blob:; media-src 'self' https: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'nonce-harness'">
   <link rel="stylesheet" href="../../dist/webview/toastui-editor.css">
   <link rel="stylesheet" href="../../dist/webview/toastui-editor-dark.css">
   <link rel="stylesheet" href="../../dist/webview/editor.css">
-  <script>
+  <link rel="stylesheet" href="../../dist/webview/diagrams.css">
+  <script nonce="harness">
     // VS Code webview API 흉내: 보낸 메시지를 window.__sent 에 쌓는다
     window.__sent = [];
     window.acquireVsCodeApi = () => ({ postMessage: (m) => window.__sent.push(m), getState: () => undefined, setState: () => {} });
@@ -13,6 +16,6 @@
 </head>
 <body class="vscode-light">
   <div id="editor"></div>
-  <script src="../../dist/webview/editor.js"></script>
+  <script nonce="harness" src="../../dist/webview/editor.js"></script>
 </body>
 </html>

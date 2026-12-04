@@ -42,6 +42,9 @@ copyFileSync('node_modules/@toast-ui/editor/dist/theme/toastui-editor-dark.css',
 copyFileSync('src/webview/editor.css', 'dist/webview/editor.css');
 copyFileSync('src/webview/diff.css', 'dist/webview/diff.css');
 copyFileSync('src/webview/search.css', 'dist/webview/search.css');
+copyFileSync('src/webview/diagrams.css', 'dist/webview/diagrams.css');
+// 다이어그램 렌더러: 크기가 커서 번들에 넣지 않고, 그 문법이 처음 나올 때 따로 불러온다 (src/webview/diagrams.ts)
+copyFileSync('node_modules/mermaid/dist/mermaid.min.js', 'dist/webview/mermaid.min.js');
 
 if (watch) {
   await Promise.all([extensionCtx.watch(), webviewCtx.watch()]);

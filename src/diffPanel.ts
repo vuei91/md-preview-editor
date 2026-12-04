@@ -101,7 +101,7 @@ export class DiffPanel {
     panel.webview.html = buildWebviewHtml(panel.webview, context.extensionUri, {
       title: 'Markdown Diff',
       script: 'diff.js',
-      styles: ['toastui-editor.css', 'toastui-editor-dark.css', 'diff.css', 'search.css'],
+      styles: ['toastui-editor.css', 'toastui-editor-dark.css', 'diff.css', 'search.css', 'diagrams.css'],
       body: '<div id="app"></div>',
       baseDir,
     });

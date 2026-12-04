@@ -4,6 +4,7 @@ import { closeHistory, undoDepth } from 'prosemirror-history';
 import type { EditorView } from 'prosemirror-view';
 import { MIN_COL, measureColumns, planWidths } from './tableWidths';
 import { setupSearch } from './search';
+import { installDiagrams } from './diagramEditor';
 
 interface WebviewState {
   /** 사용자가 드래그로 조절한 열 폭. 키는 표 머리글(열 이름을 | 로 이은 것) */
@@ -297,6 +298,7 @@ function create(msg: InitMessage): void {
     theme: isDark() ? 'dark' : undefined,
     events: { change: onChange },
   });
+  installDiagrams(editor);
   // 모드가 바뀌면 보이는 영역(WYSIWYG ↔ 마크다운 미리보기)이 달라지므로 열 폭을 다시 잰다.
   // 바뀐 쪽 편집기에는 내용을 통째로 다시 넣으므로 실행취소 기준선도 다시 잡는다
   editor.on('changeMode', () => {

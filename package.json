@@ -210,6 +210,7 @@
     "@toast-ui/editor": "^3.2.2",
     "diff": "^7.0.0",
     "markdown-it": "^14.1.0",
+    "mermaid": "^11.17.2",
     "prosemirror-history": "^1.5.1"
   },
   "devDependencies": {

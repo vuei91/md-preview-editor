@@ -48,6 +48,8 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const HIDDEN_DIAGRAM_CODE = '.md-diagram-block:not(.md-diagram-editing) > pre, pre.md-diagram-host:not(.md-diagram-changed) > code';
+
 function collectTextNodes(root: HTMLElement): Text[] {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
@@ -57,6 +59,8 @@ function collectTextNodes(root: HTMLElement): Text[] {
       if (parent.closest(`.${FALLBACK_HIT}`)) return NodeFilter.FILTER_REJECT;
       const tag = parent.tagName;
       if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+      // 그림으로 보이는 다이어그램(mermaid 등)의 숨겨진 코드는 찾지 않는다 (diagrams.css)
+      if (parent.closest(HIDDEN_DIAGRAM_CODE)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     },
   });

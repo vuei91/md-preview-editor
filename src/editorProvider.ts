@@ -37,7 +37,7 @@ export class MarkdownEditorProvider implements vscode.CustomTextEditorProvider {
     panel.webview.html = buildWebviewHtml(panel.webview, extensionUri, {
       title: 'Markdown Preview Editor',
       script: 'editor.js',
-      styles: ['toastui-editor.css', 'toastui-editor-dark.css', 'editor.css', 'search.css'],
+      styles: ['toastui-editor.css', 'toastui-editor-dark.css', 'editor.css', 'search.css', 'diagrams.css'],
       body: '<div id="editor"></div>',
       baseDir,
     });

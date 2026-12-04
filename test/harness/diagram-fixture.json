@@ -1,0 +1,4 @@
+{
+  "old": "# 설계\n\n흐름은 아래와 같습니다.\n\n```mermaid\ngraph LR\n  A[요청] --> B[검증]\n  B --> C[저장]\n```\n\n## 순서\n\n```mermaid\nsequenceDiagram\n  Client->>Server: 요청\n  Server-->>Client: 응답\n```\n\n## 삭제될 그림\n\n```mermaid\npie title 비율\n  \"A\" : 60\n  \"B\" : 40\n```\n",
+  "new": "# 설계\n\n흐름은 아래와 같습니다.\n\n```mermaid\ngraph LR\n  A[요청] --> B[검증]\n  B --> C[저장]\n  C --> D[알림]\n```\n\n## 순서\n\n```mermaid\nsequenceDiagram\n  Client->>Server: 요청\n  Server-->>Client: 응답\n```\n\n## 새 그림\n\n```mermaid\nstateDiagram-v2\n  [*] --> 대기\n  대기 --> 실행\n  실행 --> [*]\n```\n"
+}

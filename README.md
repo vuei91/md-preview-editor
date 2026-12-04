@@ -33,6 +33,9 @@ Edit Markdown **right in the rendered preview**, and compare changes as a **rend
   이 확장은 실제로 고친 줄만 원본에 반영하므로 git diff 가 깔끔하게 유지됩니다.
   (안전하게 반영할 수 없는 경우에만 정리된 전체 문서로 저장합니다.)
 - **표 열 폭**: 셀 글자 양에 맞춰 열 폭을 자동으로 맞추고, 열 경계를 드래그해 직접 조절할 수 있습니다(더블클릭하면 자동 폭으로).
+- **다이어그램(mermaid)**: ` ```mermaid ` 코드블록은 그림으로 보입니다. 그림을 **더블클릭**하거나 `</>` 버튼을 누르면 코드가 펼쳐지고,
+  입력하는 대로 그림이 다시 그려집니다. 바깥을 클릭하거나 Esc 를 누르면 다시 그림만 보입니다.
+  문법 오류가 있으면 마지막 그림을 흐리게 두고 오류 메시지를 보여줍니다.
 - 항상 이 에디터로 열고 싶다면: 파일 탭 우클릭 → `Reopen Editor With...` → `Configure default editor for '*.md'`
 
 ### 2. 미리보기 Diff
@@ -49,6 +52,7 @@ Edit Markdown **right in the rendered preview**, and compare changes as a **rend
 
 - `Inline` / `Side by side` 보기 전환, `변경만 보기`, 이전/다음 변경 이동(F7 / Shift+F7)
 - 표는 행 단위로 맞추고, 바뀐 셀만 강조합니다. `Side by side` 에서는 좌우 표의 열 폭·행 높이·가로 스크롤이 함께 움직입니다.
+- 다이어그램(mermaid)은 그림으로 비교합니다. 수정된 다이어그램은 원본·수정본 그림과 그 아래 코드 diff 를 함께 보여줍니다.
 - 비교 중인 파일을 편집하면 diff 가 실시간으로 갱신됩니다.
 
 #### Diff 화면에서 바로 편집
@@ -84,7 +88,8 @@ Edit Markdown **right in the rendered preview**, and compare changes as a **rend
 ### 알려진 제약
 
 - 미리보기 편집기([Toast UI Editor](https://github.com/nhn/tui.editor), CommonMark + GFM)가 지원하지 않는 문법
-  (front matter, 수식, mermaid 등)은 편집 시 일반 텍스트/코드로 취급될 수 있습니다.
+  (front matter, 수식 등)은 편집 시 일반 텍스트/코드로 취급될 수 있습니다.
+- 다이어그램이 그림으로 보일 때는 코드가 숨겨져 있어 방향키로 건너뛰고 검색에도 걸리지 않습니다. 고치려면 그림을 더블클릭하세요.
 - Diff 는 최상위 블록(문단, 리스트, 표 …) 단위로 맞춥니다. 표의 열이 추가·삭제되면 좌우 열 폭은 맞추지 않습니다.
 
 ---
@@ -101,6 +106,9 @@ Edit Markdown **right in the rendered preview**, and compare changes as a **rend
 - **Keeps your formatting**: the preview editor re-serializes Markdown internally (`*`→`-`, table padding, …),
   but only the lines you actually changed are written back, so your git diffs stay clean.
 - **Table column widths** fit the content automatically; drag a column border to resize (double-click to reset).
+- **Diagrams (mermaid)**: ` ```mermaid ` code blocks are shown as diagrams. **Double-click** a diagram (or press its `</>` button) to edit the code,
+  and the diagram redraws as you type. Click outside or press Esc to go back to the diagram.
+  On a syntax error the last diagram is dimmed and the error message is shown.
 - To always open `.md` files with it: right-click the file tab → `Reopen Editor With...` → `Configure default editor for '*.md'`.
 
 ### 2. Rendered diff
@@ -117,6 +125,7 @@ Blocks of rendered Markdown are aligned, and changes are highlighted down to the
 
 - Switch between `Inline` and `Side by side`, show changes only, jump between changes (F7 / Shift+F7).
 - Tables are compared row by row with changed cells highlighted; in `Side by side`, column widths, row heights and horizontal scrolling stay in sync.
+- Diagrams (mermaid) are compared as diagrams: a changed diagram shows the original and modified drawings, with the code diff below.
 - The diff updates live as you edit the file.
 
 #### Edit right in the diff
@@ -147,7 +156,8 @@ When the modified side is a local file (HEAD, file-to-file, Source Control diffs
 ### Known limitations
 
 - Syntax the preview editor ([Toast UI Editor](https://github.com/nhn/tui.editor), CommonMark + GFM) doesn't support
-  (front matter, math, mermaid, …) may be treated as plain text or code while editing.
+  (front matter, math, …) may be treated as plain text or code while editing.
+- While a diagram is shown as a drawing its code is hidden, so arrow keys skip over it and search doesn't match it. Double-click it to edit.
 - The diff aligns top-level blocks (paragraphs, lists, tables, …). Column widths aren't matched when table columns are added or removed.
 - The UI is currently in Korean.
 

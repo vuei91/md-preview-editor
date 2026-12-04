@@ -2,6 +2,8 @@ import Editor from '@toast-ui/editor';
 import '@toast-ui/editor/dist/i18n/ko-kr';
 import { measureColumns, planWidths } from './tableWidths';
 import { setupSearch } from './search';
+import { installDiagrams } from './diagramEditor';
+import { enhanceRenderedDiagrams } from './diagrams';
 
 declare function acquireVsCodeApi(): {
   postMessage(msg: unknown): void;
@@ -63,6 +65,8 @@ interface OpenRequest {
   source: string;
   /** 클릭한 곳. 모르면 undefined */
   caret?: Caret;
+  /** 그림(mermaid 등)을 눌렀으면 그림 코드 끝에 커서를 둔다 (그림 글자 위치로는 코드 위치를 알 수 없다) */
+  toEnd?: boolean;
 }
 /**
  * 렌더링된 글과 편집기의 글은 공백·줄바꿈이 달라서 공백을 뺀 글자 수로 위치를 옮긴다.
@@ -287,6 +291,7 @@ function render(): void {
   content.innerHTML = html.join('');
   renderedRows = last.rows;
   wrapTables();
+  renderDiagrams();
   markChangedLines();
   if (last.editable) addRowRevertArrows();
   changeIndex = -1;
@@ -298,6 +303,22 @@ function render(): void {
   layoutGutters();
   updateRuler();
   updateNavCount();
+}
+
+/**
+ * 그림 코드블록(mermaid 등)을 그림으로 보여준다. 수정된 블록은 그림 아래에 코드 diff 도 보여준다
+ * (inline 보기는 원본·수정본 그림을 나란히, side-by-side 는 각 쪽에 그 쪽 그림)
+ */
+function renderDiagrams(): void {
+  content.querySelectorAll<HTMLElement>('.row').forEach((rowEl) => {
+    const modified = rowEl.classList.contains('row-modified');
+    rowEl.querySelectorAll<HTMLElement>('.cell.md').forEach((cell) => {
+      const side = cell.dataset.side;
+      enhanceRenderedDiagrams(cell, {
+        changed: !modified ? undefined : side === 'inline' ? 'both' : side === 'left' ? 'old' : 'new',
+      });
+    });
+  });
 }
 
 /** 넓은 표는 표 자체가 아니라 감싼 div 에서 가로 스크롤한다 (좌우 열 폭을 맞추려면 표가 display: table 이어야 한다) */
@@ -958,11 +979,14 @@ function openEditor(req: OpenRequest): void {
     language: last.language.toLowerCase().startsWith('ko') ? 'ko-KR' : 'en-US',
     theme: isDark() ? 'dark' : undefined,
   });
+  installDiagrams(editor);
   editing = { index, editor, initial: editor.getMarkdown(), cell, applying: false };
   // 편집하는 동안에는 되돌리기 화살표를 숨긴다 (편집과 되돌리기가 섞이지 않도록)
   document.body.classList.add('block-editing');
   const { caret } = req;
-  if (caret) {
+  if (req.toEnd) {
+    window.setTimeout(() => editing?.editor === editor && editor.moveCursorToEnd(true), CARET_DELAY);
+  } else if (caret) {
     // Toast 의 autofocus 는 setTimeout(0) 뒤에 포커스를 주고, ProseMirror 는 포커스 20ms 뒤에
     // 자기 선택 영역(맨 앞)을 DOM 에 다시 쓴다. 그보다 먼저 옮기면 커서가 맨 앞으로 되돌아간다
     window.setTimeout(() => {
@@ -1134,7 +1158,15 @@ document.addEventListener(
       // 표를 감싼 영역의 가로 스크롤바를 누른 경우
       !(target.classList.contains('table-wrap') && e.offsetY > target.clientHeight);
     if (cell && source !== undefined && isClick) {
-      pressed = { index, source, caret: caretAt(cell, e.clientX, e.clientY), x: e.clientX, y: e.clientY };
+      const onDiagram = !!target.closest('.md-diagram');
+      pressed = {
+        index,
+        source,
+        caret: onDiagram ? undefined : caretAt(cell, e.clientX, e.clientY),
+        toEnd: onDiagram,
+        x: e.clientX,
+        y: e.clientY,
+      };
     }
     commitEdit();
   },
